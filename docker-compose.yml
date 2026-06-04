@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - ALLOWED_USER_ID=${ALLOWED_USER_ID}
+      - TIMEZONE=${TIMEZONE:-Europe/Moscow}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - bot_data:/app/data
+      - ./bot.log:/app/bot.log   # логи доступны на хосте
+
+volumes:
+  bot_data:
